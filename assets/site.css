@@ -31,8 +31,11 @@ main:focus{outline:none}
 
 /* header and menu */
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
-.top-row{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
-.brand{font-family:var(--cond);font-weight:600;font-size:22px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.top-row{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.brand{display:flex;flex-direction:column;gap:3px;text-decoration:none;white-space:nowrap}
+.brand-name{font-family:var(--cond);font-weight:600;font-size:22px;line-height:1;letter-spacing:.06em;text-transform:uppercase}
+.brand-sub{font:500 12px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero:not(.hero-page)::after{display:none}
 .menu-btn{display:none;background:none;border:1px solid var(--ink);padding:8px 14px;font:500 15px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
 #nav-list{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 #nav-list li{position:relative}
@@ -190,7 +193,7 @@ h1.sec-title{font-size:clamp(42px,6vw,72px)}
 
 @media (max-width:860px){
   .menu-btn{display:block}
-  #nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none;max-height:calc(100dvh - 62px);overflow:auto}
+  #nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none;max-height:calc(100dvh - 66px);overflow:auto}
   .nav-open #nav{display:block}
   #nav-list{flex-direction:column;padding:8px 10px 16px}
   #nav-list a,.nav-parent{padding:14px 10px;font-size:19px}

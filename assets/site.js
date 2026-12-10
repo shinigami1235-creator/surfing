@@ -674,7 +674,8 @@
     if (/unsplash/.test(page.hero)) img.srcset = `${src(page.hero, 1100)} 1100w, ${src(page.hero, 2200)} 2200w`;
     const t = el('div', 'hero-text wrap');
     if (isHome) {
-      t.append(el('p', 'kicker', [S.tagline, S.location].filter(Boolean).join(' · ')), el('h1', null, S.name || page.title));
+      // the name and line now sit in the header, so the front photo stays clear
+      t.append(el('h1', 'vh', S.name || page.title));
     } else {
       t.append(el('h1', null, page.title));
       if (page.hero_text) t.append(el('p', 'kicker hero-sub', page.hero_text));
@@ -735,6 +736,9 @@
   function applySettings() {
     document.querySelectorAll('[data-set]').forEach((n) => { n.textContent = S[n.dataset.set] || ''; });
     $('#year').textContent = new Date().getFullYear();
+    const sub = [S.tagline, S.location].filter((x) => x && !isPlaceholder(x)).join(' · ');
+    $('#brand-sub').textContent = sub;
+    $('#brand-sub').hidden = !sub;
   }
 
   /* ---------- start ---------- */

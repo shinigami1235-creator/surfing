@@ -3,12 +3,12 @@
     "title": "Home",
     "slug": "home",
     "description": "Surf photos and drone films from the Mentawai Islands.",
-    "hero": "media/WhatsApp Image 2026-11-22 at 10.52.10 PM (11).jpeg",
+    "hero": "media/WhatsApp Image 2026-12-10 at 11.15.33 AM.jpeg",
     "hidden": false,
     "sections": [
       {
         "kind": "Collections",
-        "heading": "The Archive",
+        "heading": "Archive",
         "text": "Surf, ocean and island photography from the Mentawai Islands.",
         "hidden": false
       },

@@ -239,3 +239,5 @@ h1.sec-title{font-size:clamp(42px,6vw,72px)}
 .text-body .sec-title+.rich{margin-top:18px}
 .split.flip .split-img{order:2}
 @media (max-width:760px){.split.flip .split-img{order:0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn .ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

@@ -76,6 +76,7 @@
       return h ? { href: h, external: true } : null;
     }
     if (l.toLowerCase() === 'email') return email() ? { href: `mailto:${email()}` } : null;
+    if (/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(l)) return { href: `mailto:${l}` };
     if (/^@[\w.]+$/.test(l)) return { href: `https://www.instagram.com/${l.slice(1)}/`, external: true };
     if (l.toLowerCase() === 'instagram') {
       const ig = String(S.instagram || '').replace(/^@/, '').trim();
@@ -154,6 +155,39 @@
     const html = /<\/?(p|br|strong|em|b|i|u|s|h[1-6]|ul|ol|li|blockquote|a|hr|img|div|span)\b/i.test(v) ? v : mdToHtml(v);
     clean(new DOMParser().parseFromString(html, 'text/html').body, box);
     return box;
+  }
+
+
+  /* ---------- link icons ---------- */
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const ICONS = {
+    instagram: [['rect', { x: 3, y: 3, width: 18, height: 18, rx: 5 }], ['circle', { cx: 12, cy: 12, r: 4.2 }], ['circle', { cx: 17.3, cy: 6.7, r: 1.1, fill: 'currentColor', stroke: 'none' }]],
+    email: [['rect', { x: 3, y: 5, width: 18, height: 14, rx: 1.5 }], ['path', { d: 'M3.5 6l8.5 7 8.5-7' }]],
+    whatsapp: [['path', { d: 'M4 20l1.3-4.1A8.5 8.5 0 1 1 8.4 19L4 20z' }], ['path', { d: 'M9 8.6c.2-.5.5-.6.8-.6h.5l.9 2.1-.7.9c.5 1 1.3 1.8 2.4 2.4l.9-.7 2.1.9v.5c0 .3-.1.7-.6.9-.6.3-1.6.4-3.3-.6s-2.9-2.6-3.3-3.6c-.2-.9 0-1.7.3-2.2z', fill: 'currentColor', stroke: 'none' }]],
+    youtube: [['rect', { x: 2.5, y: 5.5, width: 19, height: 13, rx: 4 }], ['path', { d: 'M10 9.2v5.6l4.8-2.8z', fill: 'currentColor', stroke: 'none' }]],
+  };
+  function iconFor(href) {
+    const h = String(href || '');
+    if (/instagram\.com/i.test(h)) return 'instagram';
+    if (/^mailto:/i.test(h)) return 'email';
+    if (/wa\.me|whatsapp/i.test(h)) return 'whatsapp';
+    if (/youtube\.com|youtu\.be/i.test(h)) return 'youtube';
+    return null;
+  }
+  function addIcon(a) {
+    const name = iconFor(a.getAttribute('href'));
+    if (!name || a.querySelector('svg')) return a;
+    const svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'ico');
+    ICONS[name].forEach(([tag, attrs]) => {
+      const n = document.createElementNS(SVGNS, tag);
+      Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+      svg.append(n);
+    });
+    a.prepend(svg);
+    return a;
   }
 
   /* ---------- data ---------- */
@@ -422,7 +456,7 @@
       if (!label) return;
       const a = linkEl(label, link || label, i === 0 ? 'btn' : 'btn btn-line');
       if (a.getAttribute('href') === '#' && link && !resolveLink(link)) return;
-      row.append(a);
+      row.append(addIcon(a));
     });
     return row.children.length ? row : null;
   }
@@ -527,10 +561,10 @@
       }
       const row = el('p', 'btn-row');
       const w = wa('Hi, I found you through your website.');
-      if (w) { const a = el('a', 'btn', 'WhatsApp'); a.href = w; a.target = '_blank'; a.rel = 'noopener'; row.append(a); }
+      if (w) { const a = el('a', 'btn', 'WhatsApp'); a.href = w; a.target = '_blank'; a.rel = 'noopener'; row.append(addIcon(a)); }
       const ig = String(S.instagram || '').replace(/^@/, '').trim();
-      if (!isPlaceholder(ig)) { const a = el('a', 'btn btn-line', 'Instagram'); a.href = `https://www.instagram.com/${encodeURIComponent(ig)}/`; a.target = '_blank'; a.rel = 'noopener'; row.append(a); }
-      if (email()) { const a = el('a', 'btn btn-line', 'Email'); a.href = `mailto:${email()}`; row.append(a); }
+      if (!isPlaceholder(ig)) { const a = el('a', 'btn btn-line', 'Instagram'); a.href = `https://www.instagram.com/${encodeURIComponent(ig)}/`; a.target = '_blank'; a.rel = 'noopener'; row.append(addIcon(a)); }
+      if (email()) { const a = el('a', 'btn btn-line', 'Email'); a.href = `mailto:${email()}`; row.append(addIcon(a)); }
       if (row.children.length) wrap.append(row);
       const plain = [waNumber() ? `+${waNumber()}` : '', email()].filter(Boolean).join(' · ');
       if (plain) wrap.append(el('p', 'contact-plain', plain));
